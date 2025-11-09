@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nerdies | Seu Espaço de Estudos Inteligente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@400;500;600&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff9ec9;
+            --primary-dark: #ff7eb8;
+            --secondary: #9ad4ff;
+            --secondary-dark: #7bc8ff;
+            --accent: #fff9a8;
+            --accent-dark: #fff580;
+            --background: #ffffff;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --font-family: 'Nunito', sans-serif;
+            --border-radius: 20px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #8a4fff;
+            --primary-dark: #6a2fff;
+            --secondary: #00c6ff;
+            --secondary-dark: #0099cc;
+            --accent: #ffd166;
+            --accent-dark: #ffb347;
+            --background: #0f1419;
+            --card-bg: #1a2029;
+            --text: #e8eef3;
+            --text-light: #a0b4c5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --border-light: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            font-family: var(--font-family);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238a4fff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Customization Panel */
+        .customization-panel {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 380px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            z-index: 1000;
+            border: 2px solid var(--primary);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .customization-panel.open {
+            transform: translateX(0);
+        }
+
+        .customization-toggle {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001;
+            box-shadow: var(--shadow);
+            font-size: 1.2rem;
+        }
+
+        .customization-section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .customization-section h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .color-picker {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .color-option {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .font-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .font-option {
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--border-light);
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .font-option:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .font-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+
+        .layout-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .layout-option {
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--border-light);
+            transition: all 0.2s;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+
+        .layout-option:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .layout-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--border-light);
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .theme-toggle .toggle-switch {
+            width: 50px;
+            height: 25px;
+            background: #ccc;
+            border-radius: 25px;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .theme-toggle .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 21px;
+            height: 21px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        [data-theme="dark"] .theme-toggle .toggle-switch {
+            background: var(--primary);
+        }
+
+        [data-theme="dark"] .theme-toggle .toggle-switch::after {
+            transform: translateX(25px);
+        }
+
+        /* Main Content - Grid Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(200px, auto);
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+            resize: both;
+            overflow: auto;
+            min-width: 300px;
+            min-height: 200px;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tool-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .tool-card.dragging {
+            opacity: 0.7;
+            transform: rotate(5deg);
+        }
+
+        .tool-card.minimized {
+            height: 60px !important;
+            min-height: 60px !important;
+            overflow: hidden;
+        }
+
+        .tool-card.minimized .card-content {
+            display: none;
+        }
+
+        .tool-card.maximized {
+            position: fixed !important;
+            top: 80px !important;
+            left: 20px !important;
+            right: 20px !important;
+            bottom: 20px !important;
+            width: auto !important;
+            height: auto !important;
+            z-index: 100;
+            grid-column: 1 / -1 !important;
+            grid-row: 1 / -1 !important;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: move;
+        }
+
+        .card-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .card-controls button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-controls button:hover {
+            opacity: 1;
+            background: var(--border-light);
+        }
+
+        .card-content {
+            flex-grow: 1;
+            overflow: auto;
+        }
+
+        /* Resize handles */
+        .resize-handle {
+            position: absolute;
+            background: transparent;
+            z-index: 10;
+        }
+
+        .resize-handle.top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            cursor: n-resize;
+        }
+
+        .resize-handle.bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            cursor: s-resize;
+        }
+
+        .resize-handle.left {
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 10px;
+            cursor: w-resize;
+        }
+
+        .resize-handle.right {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 10px;
+            cursor: e-resize;
+        }
+
+        .resize-handle.top-left {
+            top: 0;
+            left: 0;
+            width: 15px;
+            height: 15px;
+            cursor: nw-resize;
+        }
+
+        .resize-handle.top-right {
+            top: 0;
+            right: 0;
+            width: 15px;
+            height: 15px;
+            cursor: ne-resize;
+        }
+
+        .resize-handle.bottom-left {
+            bottom: 0;
+            left: 0;
+            width: 15px;
+            height: 15px;
+            cursor: sw-resize;
+        }
+
+        .resize-handle.bottom-right {
+            bottom: 0;
+            right: 0;
+            width: 15px;
+            height: 15px;
+            cursor: se-resize;
+        }
+
+        /* Tool-specific styles */
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 300px;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 15px;
+            border-radius: 15px;
+            background: var(--border-light);
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px dashed var(--primary);
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 15px;
+            max-width: 85%;
+            word-wrap: break-word;
+            position: relative;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            padding: 12px 18px;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            background-color: var(--card-bg);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .chat-input button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 20px;
+            background-color: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .chat-input button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .api-key-section {
+            margin-top: 15px;
+            padding: 10px;
+            background: var(--border-light);
+            border-radius: 15px;
+            border: 1px dashed var(--secondary);
+        }
+
+        .api-key-input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        /* YouTube Player */
+        .youtube-container {
+            margin-top: 1rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--secondary);
+        }
+
+        .youtube-player {
+            width: 100%;
+            height: 200px;
+        }
+
+        .youtube-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .youtube-input input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        .youtube-input button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 15px;
+            background-color: var(--secondary);
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .youtube-input button:hover {
+            background-color: var(--secondary-dark);
+        }
+
+        /* Timer */
+        .timer-display {
+            font-size: 3rem;
+            text-align: center;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: var(--primary);
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .timer-settings {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .timer-setting {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timer-setting label {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+
+        .timer-setting input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            text-align: center;
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        /* White Noise Player */
+        .noise-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .noise-option {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            background: var(--card-bg);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .noise-option:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .noise-option.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* Task Manager */
+        .task-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .task-input input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        .task-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            background: var(--border-light);
+            transition: all 0.2s;
+        }
+
+        .task-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .task-item.completed {
+            opacity: 0.7;
+            text-decoration: line-through;
+        }
+
+        .task-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .task-text {
+            flex-grow: 1;
+        }
+
+        .task-delete {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ff6b6b;
+        }
+
+        /* Progress Tracker */
+        .progress-bar {
+            height: 20px;
+            background: var(--border-light);
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        /* Flashcards */
+        .flashcards-container {
+            display: flex;
+            flex-direction: column;
+            height: 300px;
+        }
+
+        .flashcard-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .flashcard-container {
+            perspective: 1000px;
+            height: 200px;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .flashcard-front {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .flashcard-back {
+            background-color: var(--secondary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .flashcard-form {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .flashcard-form input {
+            padding: 10px 15px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        /* PDF Reader Styles */
+        .pdf-container {
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+        }
+
+        .pdf-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .pdf-viewer {
+            flex-grow: 1;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            overflow: auto;
+            background: #2a2a2a;
+            position: relative;
+        }
+
+        .pdf-canvas {
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .pdf-page-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .pdf-chat-container {
+            margin-top: 15px;
+            border-top: 1px solid var(--secondary);
+            padding-top: 15px;
+        }
+
+        .pdf-chat-messages {
+            height: 150px;
+            overflow-y: auto;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--border-light);
+            margin-bottom: 10px;
+            border: 1px dashed var(--primary);
+        }
+
+        .pdf-chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .pdf-chat-input input {
+            flex-grow: 1;
+            padding: 8px 12px;
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        .highlighted-text {
+            background-color: rgba(255, 255, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .highlighted-text:hover {
+            background-color: rgba(255, 255, 0, 0.6);
+        }
+
+        /* Quiz Generator Styles */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+        }
+
+        .quiz-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-controls input, .quiz-controls select {
+            padding: 8px 12px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        .quiz-questions {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 15px;
+            border-radius: 15px;
+            background: var(--border-light);
+            margin-bottom: 10px;
+            border: 1px dashed var(--primary);
+        }
+
+        .question-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .question-options {
+            list-style: none;
+        }
+
+        .question-option {
+            padding: 5px 0;
+        }
+
+        .question-option.correct {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .btn-success {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .btn-danger {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-dark);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .customization-panel {
+                width: 90%;
+                right: 5%;
+            }
+            
+            .tool-card {
+                min-width: unset;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--border-light);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .chatgpt-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .sanrio-characters {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .character {
+            width: 60px;
+            height: 60px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* Reading optimization for dark mode */
+        [data-theme="dark"] .tool-card {
+            border-color: var(--border-light);
+        }
+
+        [data-theme="dark"] .tool-card h3 {
+            color: var(--accent);
+        }
+
+        [data-theme="dark"] .message.ai-message {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-light);
+        }
+
+        [data-theme="dark"] .task-item {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        [data-theme="dark"] .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        [data-theme="dark"] .quiz-questions {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        [data-theme="dark"] .pdf-viewer {
+            background: #1a1a1a;
+        }
+
+        [data-theme="dark"] .highlighted-text {
+            background-color: rgba(255, 215, 0, 0.3);
+        }
+
+        /* Notification animation */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            z-index: 10000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .notification.fade-out {
+            animation: slideOut 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- Sanrio Characters -->
+    <div class="sanrio-characters">
+        <div class="character">🐱</div>
+        <div class="character">🐶</div>
+        <div class="character">🐻</div>
+        <div class="character">🐰</div>
+    </div>
+
+    <!-- Customization Panel -->
+    <div class="customization-panel" id="customizationPanel">
+        <h3>Personalizar Espaço</h3>
+        
+        <div class="customization-section">
+            <h4>Cores Pastéis</h4>
+            <div class="color-picker">
+                <div class="color-option active" style="background-color: #ff9ec9;" data-color="pink"></div>
+                <div class="color-option" style="background-color: #9ad4ff;" data-color="blue"></div>
+                <div class="color-option" style="background-color: #a8ff9e;" data-color="green"></div>
+                <div class="color-option" style="background-color: #ffd49e;" data-color="orange"></div>
+                <div class="color-option" style="background-color: #d49eff;" data-color="purple"></div>
+                <div class="color-option" style="background-color: #9effd4;" data-color="mint"></div>
+                <div class="color-option" style="background-color: #ff9eff;" data-color="magenta"></div>
+                <div class="color-option" style="background-color: #ffcccb;" data-color="coral"></div>
+                <div class="color-option" style="background-color: #c9c9ff;" data-color="lavender"></div>
+                <div class="color-option" style="background-color: #b5ead7;" data-color="seafoam"></div>
+            </div>
+        </div>
+        
+        <div class="customization-section">
+            <h4>Cores Vibrantes</h4>
+            <div class="color-picker">
+                <div class="color-option" style="background-color: #ff6b9e;" data-color="hotpink"></div>
+                <div class="color-option" style="background-color: #4dabf7;" data-color="brightblue"></div>
+                <div class="color-option" style="background-color: #51cf66;" data-color="brightgreen"></div>
+                <div class="color-option" style="background-color: #ffa94d;" data-color="brightorange"></div>
+                <div class="color-option" style="background-color: #9775fa;" data-color="brightpurple"></div>
+                <div class="color-option" style="background-color: #ff6b6b;" data-color="red"></div>
+                <div class="color-option" style="background-color: #20c997;" data-color="teal"></div>
+                <div class="color-option" style="background-color: #cc5de8;" data-color="violet"></div>
+                <div class="color-option" style="background-color: #ffd43b;" data-color="gold"></div>
+                <div class="color-option" style="background-color: #74c0fc;" data-color="skyblue"></div>
+            </div>
+        </div>
+        
+        <div class="customization-section">
+            <h4>Fonte</h4>
+            <div class="font-options">
+                <div class="font-option active" data-font="Nunito">Nunito</div>
+                <div class="font-option" data-font="Poppins">Poppins</div>
+                <div class="font-option" data-font="Quicksand">Quicksand</div>
+                <div class="font-option" data-font="Comic Sans MS">Comic Sans</div>
+                <div class="font-option" data-font="Georgia">Georgia</div>
+            </div>
+        </div>
+        
+        <div class="customization-section">
+            <h4>Layout</h4>
+            <div class="layout-options">
+                <div class="layout-option active" data-layout="grid">
+                    <i class="fas fa-th-large"></i>
+                    <div>Grade</div>
+                </div>
+                <div class="layout-option" data-layout="focus">
+                    <i class="fas fa-bullseye"></i>
+                    <div>Foco</div>
+                </div>
+                <div class="layout-option" data-layout="minimal">
+                    <i class="fas fa-stream"></i>
+                    <div>Mínimo</div>
+                </div>
+                <div class="layout-option" data-layout="compact">
+                    <i class="fas fa-compress"></i>
+                    <div>Compacto</div>
+                </div>
+                <div class="layout-option" data-layout="spacious">
+                    <i class="fas fa-expand"></i>
+                    <div>Espaçoso</div>
+                </div>
+                <div class="layout-option" data-layout="sidebar">
+                    <i class="fas fa-columns"></i>
+                    <div>Sidebar</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="customization-section">
+            <h4>Tema</h4>
+            <div class="theme-toggle" id="themeToggle">
+                <span>Modo Noturno</span>
+                <div class="toggle-switch"></div>
+            </div>
+        </div>
+        
+        <div class="customization-section">
+            <button class="btn btn-primary" id="resetLayout" style="width: 100%;">
+                <i class="fas fa-redo"></i> Redefinir Layout
+            </button>
+        </div>
+    </div>
+    
+    <button class="customization-toggle" id="customizationToggle">
+        <i class="fas fa-palette"></i>
+    </button>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book"></i>
+                    <h1>Nerdies <span class="chatgpt-badge">Estudos Inteligentes</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Dashboard</a></li>
+                        <li><a href="#timer">Foco</a></li>
+                        <li><a href="#resources">Recursos</a></li>
+                        <li><a href="#stats">Estatísticas</a></li>
+                    </ul>
+                </nav>
+                <div class="header-controls">
+                    <button class="btn btn-primary" id="saveLayout">
+                        <i class="fas fa-save"></i> Salvar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="dashboard" id="dashboard">
+            <!-- AI Assistant Card -->
+            <div class="tool-card" data-tool="ai" style="grid-column: span 6; grid-row: span 2;">
+                <div class="card-header">
+                    <h3><i class="fas fa-robot"></i> Assistente de IA</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="ai-status">
+                        <div class="status-dot"></div>
+                        <span id="statusText">Conectado ao ChatGPT</span>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai-message">
+                                <strong>Assistente:</strong> Olá! Sou seu assistente de estudos. Posso ajudar a explicar conceitos, criar resumos e responder suas dúvidas.
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" placeholder="Digite sua pergunta...">
+                            <button id="sendMessage">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="api-key-section">
+                        <p><small>Para usar o ChatGPT, adicione sua OpenAI API Key:</small></p>
+                        <input type="password" class="api-key-input" id="apiKeyInput" placeholder="Cole sua API Key aqui">
+                        <button class="btn btn-success" id="saveApiKey">
+                            <i class="fas fa-key"></i> Salvar API Key
+                        </button>
+                    </div>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+            
+            <!-- Pomodoro Timer Card -->
+            <div class="tool-card" data-tool="timer" style="grid-column: span 3; grid-row: span 1;">
+                <div class="card-header">
+                    <h3><i class="fas fa-clock"></i> Temporizador</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="timer-display">25:00</div>
+                    <div class="timer-controls">
+                        <button class="btn btn-primary start-btn">
+                            <i class="fas fa-play"></i> Iniciar
+                        </button>
+                        <button class="btn btn-primary pause-btn">
+                            <i class="fas fa-pause"></i> Pausar
+                        </button>
+                    </div>
+                    <div class="timer-settings">
+                        <div class="timer-setting">
+                            <label for="work-time">Foco</label>
+                            <input type="number" id="work-time" value="25" min="1">
+                        </div>
+                        <div class="timer-setting">
+                            <label for="break-time">Pausa</label>
+                            <input type="number" id="break-time" value="5" min="1">
+                        </div>
+                    </div>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+            
+            <!-- YouTube Player Card -->
+            <div class="tool-card" data-tool="youtube" style="grid-column: span 3; grid-row: span 1;">
+                <div class="card-header">
+                    <h3><i class="fas fa-music"></i> Player de Vídeo</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="youtube-container">
+                        <div class="youtube-player" id="youtubePlayer">
+                            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/jfKfPfyJRdk" 
+                                    title="Lo-Fi Music" frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                    <div class="youtube-input">
+                        <input type="text" id="youtubeUrl" placeholder="URL do YouTube">
+                        <button id="loadVideo">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+            
+            <!-- White Noise Card -->
+            <div class="tool-card" data-tool="noise" style="grid-column: span 3; grid-row: span 1;">
+                <div class="card-header">
+                    <h3><i class="fas fa-volume-up"></i> Ruído Branco</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Selecione um som para melhorar a concentração:</p>
+                    <div class="noise-controls">
+                        <div class="noise-option" data-sound="rain">🌧️ Chuva</div>
+                        <div class="noise-option" data-sound="waves">🌊 Ondas</div>
+                        <div class="noise-option" data-sound="forest">🌲 Floresta</div>
+                        <div class="noise-option" data-sound="coffee">☕ Cafeteria</div>
+                    </div>
+                    <div class="volume-control">
+                        <span>Volume:</span>
+                        <input type="range" min="0" max="100" value="50" class="volume-slider">
+                    </div>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+            
+            <!-- Task Manager Card -->
+            <div class="tool-card" data-tool="tasks" style="grid-column: span 3; grid-row: span 2;">
+                <div class="card-header">
+                    <h3><i class="fas fa-tasks"></i> Tarefas</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="task-input">
+                        <input type="text" id="newTask" placeholder="Nova tarefa...">
+                        <button class="btn btn-primary" id="addTask">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="task-list" id="taskList">
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox">
+                            <span class="task-text">Revisar capítulo 5 de Biologia</span>
+                            <button class="task-delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="task-item completed">
+                            <input type="checkbox" class="task-checkbox" checked>
+                            <span class="task-text">Resolver exercícios de Matemática</span>
+                            <button class="task-delete"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+            
+            <!-- Progress Tracker Card -->
+            <div class="tool-card" data-tool="progress" style="grid-column: span 3; grid-row: span 1;">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-line"></i> Progresso</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>Esta semana:</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span>65% concluído</span>
+                        <span>13/20 tarefas</span>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 10px; width: 100%;">
+                        <i class="fas fa-plus"></i> Adicionar Meta
+                    </button>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+            
+            <!-- Flashcards Card -->
+            <div class="tool-card" data-tool="flashcards" style="grid-column: span 3; grid-row: span 2;">
+                <div class="card-header">
+                    <h3><i class="fas fa-layer-group"></i> Flashcards</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="flashcards-container">
+                        <div class="flashcard-controls">
+                            <span id="flashcard-counter">Cartão 1 de 3</span>
+                            <button class="btn btn-primary" id="create-flashcard">
+                                <i class="fas fa-plus"></i> Novo
+                            </button>
+                        </div>
+                        <div class="flashcard-container">
+                            <div class="flashcard" id="flashcard">
+                                <div class="flashcard-front">
+                                    <p>O que é fotossíntese?</p>
+                                </div>
+                                <div class="flashcard-back">
+                                    <p>Processo pelo qual plantas convertem luz solar em energia química</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flashcard-nav">
+                            <button class="btn btn-primary" id="prev-card">
+                                <i class="fas fa-arrow-left"></i> Anterior
+                            </button>
+                            <button class="btn btn-primary" id="next-card">
+                                Próximo <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="flashcard-form">
+                            <input type="text" id="flashcard-front" placeholder="Frente do cartão">
+                            <input type="text" id="flashcard-back" placeholder="Verso do cartão">
+                            <button class="btn btn-success" id="add-flashcard">
+                                <i class="fas fa-plus"></i> Adicionar Flashcard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+            
+            <!-- PDF Reader Card -->
+            <div class="tool-card" data-tool="pdf" style="grid-column: span 6; grid-row: span 2;">
+                <div class="card-header">
+                    <h3><i class="fas fa-file-pdf"></i> Leitor de PDF</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="pdf-container">
+                        <div class="pdf-controls">
+                            <input type="file" id="pdfFile" accept=".pdf">
+                            <div class="pdf-page-controls">
+                                <button class="btn btn-secondary" id="prevPage">
+                                    <i class="fas fa-arrow-left"></i> Anterior
+                                </button>
+                                <span id="pageInfo">Página: 1 / 1</span>
+                                <button class="btn btn-secondary" id="nextPage">
+                                    Próximo <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <button class="btn btn-primary" id="highlightMode">
+                                <i class="fas fa-highlighter"></i> Destacar
+                            </button>
+                        </div>
+                        <div class="pdf-viewer" id="pdfViewer">
+                            <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+                        </div>
+                        <div class="pdf-chat-container">
+                            <div class="pdf-chat-messages" id="pdfChatMessages">
+                                <div class="message ai-message">
+                                    <strong>Assistente:</strong> Carregue um PDF e destaque texto para fazer perguntas ou resumos.
+                                </div>
+                            </div>
+                            <div class="pdf-chat-input">
+                                <input type="text" id="pdfChatInput" placeholder="Pergunte sobre o texto destacado...">
+                                <button class="btn btn-primary" id="sendPdfMessage">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+            
+            <!-- Quiz Generator Card -->
+            <div class="tool-card" data-tool="quiz" style="grid-column: span 6; grid-row: span 2;">
+                <div class="card-header">
+                    <h3><i class="fas fa-question-circle"></i> Gerador de Questionários</h3>
+                    <div class="card-controls">
+                        <button class="minimize-btn" data-action="minimize"><i class="fas fa-window-minimize"></i></button>
+                        <button class="maximize-btn" data-action="maximize"><i class="fas fa-expand"></i></button>
+                        <button class="close-btn" data-action="close"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="quiz-container">
+                        <div class="quiz-controls">
+                            <input type="text" id="quizTopic" placeholder="Tópico do questionário">
+                            <select id="quizDifficulty">
+                                <option value="easy">Fácil</option>
+                                <option value="medium" selected>Médio</option>
+                                <option value="hard">Difícil</option>
+                            </select>
+                            <select id="quizType">
+                                <option value="multiple">Múltipla Escolha</option>
+                                <option value="truefalse">Verdadeiro/Falso</option>
+                                <option value="short">Resposta Curta</option>
+                            </select>
+                            <input type="number" id="quizQuestions" min="1" max="20" value="5" placeholder="Nº questões">
+                            <button class="btn btn-primary" id="generateQuiz">
+                                <i class="fas fa-magic"></i> Gerar
+                            </button>
+                        </div>
+                        <div class="quiz-questions" id="quizQuestionsContainer">
+                            <div class="message ai-message">
+                                Configure o questionário acima e clique em "Gerar" para criar um teste personalizado.
+                            </div>
+                        </div>
+                        <div class="quiz-actions">
+                            <button class="btn btn-success" id="saveQuiz">
+                                <i class="fas fa-save"></i> Salvar Questionário
+                            </button>
+                            <button class="btn btn-primary" id="startQuiz">
+                                <i class="fas fa-play"></i> Iniciar Teste
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Resize handles -->
+                <div class="resize-handle top"></div>
+                <div class="resize-handle bottom"></div>
+                <div class="resize-handle left"></div>
+                <div class="resize-handle right"></div>
+                <div class="resize-handle top-left"></div>
+                <div class="resize-handle top-right"></div>
+                <div class="resize-handle bottom-left"></div>
+                <div class="resize-handle bottom-right"></div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Nerdies | Espaço de estudos personalizável e inteligente</p>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Customization functionality
+        const customizationPanel = document.getElementById('customizationPanel');
+        const customizationToggle = document.getElementById('customizationToggle');
+        const colorOptions = document.querySelectorAll('.color-option');
+        const fontOptions = document.querySelectorAll('.font-option');
+        const layoutOptions = document.querySelectorAll('.layout-option');
+        const themeToggle = document.getElementById('themeToggle');
+        const resetLayoutBtn = document.getElementById('resetLayout');
+        const saveLayoutBtn = document.getElementById('saveLayout');
+        const dashboard = document.getElementById('dashboard');
+        const body = document.body;
+        
+        // Color schemes
+        const colorSchemes = {
+            pink: {
+                primary: '#ff9ec9',
+                primaryDark: '#ff7eb8',
+                secondary: '#9ad4ff',
+                secondaryDark: '#7bc8ff',
+                accent: '#fff9a8',
+                accentDark: '#fff580'
+            },
+            blue: {
+                primary: '#9ad4ff',
+                primaryDark: '#7bc8ff',
+                secondary: '#ff9ec9',
+                secondaryDark: '#ff7eb8',
+                accent: '#c1ffc9',
+                accentDark: '#a0ffb8'
+            },
+            green: {
+                primary: '#a8ff9e',
+                primaryDark: '#8cff80',
+                secondary: '#ffd49e',
+                secondaryDark: '#ffc580',
+                accent: '#9ec9ff',
+                accentDark: '#7eb8ff'
+            },
+            orange: {
+                primary: '#ffd49e',
+                primaryDark: '#ffc580',
+                secondary: '#a8ff9e',
+                secondaryDark: '#8cff80',
+                accent: '#d49eff',
+                accentDark: '#c580ff'
+            },
+            purple: {
+                primary: '#d49eff',
+                primaryDark: '#c580ff',
+                secondary: '#ff9e9e',
+                secondaryDark: '#ff8080',
+                accent: '#9effd4',
+                accentDark: '#80ffc5'
+            },
+            mint: {
+                primary: '#9effd4',
+                primaryDark: '#80ffc5',
+                secondary: '#ff9eff',
+                secondaryDark: '#ff80ff',
+                accent: '#ffd49e',
+                accentDark: '#ffc580'
+            },
+            magenta: {
+                primary: '#ff9eff',
+                primaryDark: '#ff80ff',
+                secondary: '#9effd4',
+                secondaryDark: '#80ffc5',
+                accent: '#ffd49e',
+                accentDark: '#ffc580'
+            },
+            coral: {
+                primary: '#ffcccb',
+                primaryDark: '#ffb3b2',
+                secondary: '#c9c9ff',
+                secondaryDark: '#b0b0ff',
+                accent: '#ffffcb',
+                accentDark: '#ffffb2'
+            },
+            lavender: {
+                primary: '#c9c9ff',
+                primaryDark: '#b0b0ff',
+                secondary: '#ffcccb',
+                secondaryDark: '#ffb3b2',
+                accent: '#cbffc9',
+                accentDark: '#b2ffb0'
+            },
+            seafoam: {
+                primary: '#b5ead7',
+                primaryDark: '#9ce0c8',
+                secondary: '#ffdac1',
+                secondaryDark: '#ffc8a3',
+                accent: '#c7ceea',
+                accentDark: '#adb5e0'
+            },
+            hotpink: {
+                primary: '#ff6b9e',
+                primaryDark: '#ff4d8c',
+                secondary: '#4dabf7',
+                secondaryDark: '#339af0',
+                accent: '#ffd43b',
+                accentDark: '#fcc419'
+            },
+            brightblue: {
+                primary: '#4dabf7',
+                primaryDark: '#339af0',
+                secondary: '#ff6b9e',
+                secondaryDark: '#ff4d8c',
+                accent: '#51cf66',
+                accentDark: '#40c057'
+            },
+            brightgreen: {
+                primary: '#51cf66',
+                primaryDark: '#40c057',
+                secondary: '#ffa94d',
+                secondaryDark: '#ff922b',
+                accent: '#4dabf7',
+                accentDark: '#339af0'
+            },
+            brightorange: {
+                primary: '#ffa94d',
+                primaryDark: '#ff922b',
+                secondary: '#51cf66',
+                secondaryDark: '#40c057',
+                accent: '#cc5de8',
+                accentDark: '#be4bdb'
+            },
+            brightpurple: {
+                primary: '#9775fa',
+                primaryDark: '#845ef7',
+                secondary: '#ff6b6b',
+                secondaryDark: '#fa5252',
+                accent: '#ffd43b',
+                accentDark: '#fcc419'
+            },
+            red: {
+                primary: '#ff6b6b',
+                primaryDark: '#fa5252',
+                secondary: '#9775fa',
+                secondaryDark: '#845ef7',
+                accent: '#51cf66',
+                accentDark: '#40c057'
+            },
+            teal: {
+                primary: '#20c997',
+                primaryDark: '#12b886',
+                secondary: '#ff922b',
+                secondaryDark: '#fd7e14',
+                accent: '#4dabf7',
+                accentDark: '#339af0'
+            },
+            violet: {
+                primary: '#cc5de8',
+                primaryDark: '#be4bdb',
+                secondary: '#ffa94d',
+                secondaryDark: '#ff922b',
+                accent: '#4dabf7',
+                accentDark: '#339af0'
+            },
+            gold: {
+                primary: '#ffd43b',
+                primaryDark: '#fcc419',
+                secondary: '#cc5de8',
+                secondaryDark: '#be4bdb',
+                accent: '#51cf66',
+                accentDark: '#40c057'
+            },
+            skyblue: {
+                primary: '#74c0fc',
+                primaryDark: '#4dabf7',
+                secondary: '#ffa94d',
+                secondaryDark: '#ff922b',
+                accent: '#ff6b6b',
+                accentDark: '#fa5252'
+            }
+        };
+        
+        // Font families
+        const fontFamilies = {
+            'Nunito': 'Nunito, sans-serif',
+            'Poppins': 'Poppins, sans-serif',
+            'Quicksand': 'Quicksand, sans-serif',
+            'Comic Sans MS': '"Comic Sans MS", cursive, sans-serif',
+            'Georgia': 'Georgia, serif'
+        };
+        
+        // Layout templates
+        const layoutTemplates = {
+            grid: {
+                ai: 'span 6 / span 2',
+                timer: 'span 3 / span 1',
+                youtube: 'span 3 / span 1',
+                noise: 'span 3 / span 1',
+                tasks: 'span 3 / span 2',
+                progress: 'span 3 / span 1',
+                flashcards: 'span 3 / span 2',
+                pdf: 'span 6 / span 2',
+                quiz: 'span 6 / span 2'
+            },
+            focus: {
+                ai: 'span 8 / span 3',
+                timer: 'span 4 / span 1',
+                youtube: 'span 4 / span 1',
+                noise: 'span 4 / span 1',
+                tasks: 'span 4 / span 2',
+                progress: 'span 4 / span 1',
+                flashcards: 'span 4 / span 2',
+                pdf: 'span 8 / span 3',
+                quiz: 'span 8 / span 3'
+            },
+            minimal: {
+                ai: 'span 12 / span 2',
+                timer: 'span 4 / span 1',
+                youtube: 'span 4 / span 1',
+                noise: 'span 4 / span 1',
+                tasks: 'span 6 / span 2',
+                progress: 'span 3 / span 1',
+                flashcards: 'span 3 / span 2',
+                pdf: 'span 12 / span 3',
+                quiz: 'span 12 / span 3'
+            },
+            compact: {
+                ai: 'span 4 / span 2',
+                timer: 'span 2 / span 1',
+                youtube: 'span 2 / span 1',
+                noise: 'span 2 / span 1',
+                tasks: 'span 4 / span 2',
+                progress: 'span 2 / span 1',
+                flashcards: 'span 2 / span 2',
+                pdf: 'span 4 / span 2',
+                quiz: 'span 4 / span 2'
+            },
+            spacious: {
+                ai: 'span 5 / span 2',
+                timer: 'span 3 / span 1',
+                youtube: 'span 4 / span 1',
+                noise: 'span 3 / span 1',
+                tasks: 'span 4 / span 2',
+                progress: 'span 3 / span 1',
+                flashcards: 'span 3 / span 2',
+                pdf: 'span 7 / span 2',
+                quiz: 'span 5 / span 2'
+            },
+            sidebar: {
+                ai: 'span 8 / span 2',
+                timer: 'span 4 / span 1',
+                youtube: 'span 4 / span 1',
+                noise: 'span 4 / span 1',
+                tasks: 'span 4 / span 2',
+                progress: 'span 4 / span 1',
+                flashcards: 'span 4 / span 2',
+                pdf: 'span 8 / span 2',
+                quiz: 'span 4 / span 2'
+            }
+        };
+        
+        // Toggle customization panel
+        customizationToggle.addEventListener('click', () => {
+            customizationPanel.classList.toggle('open');
+        });
+        
+        // Color selection
+        colorOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                colorOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                
+                const colorScheme = colorSchemes[option.dataset.color];
+                document.documentElement.style.setProperty('--primary', colorScheme.primary);
+                document.documentElement.style.setProperty('--primary-dark', colorScheme.primaryDark);
+                document.documentElement.style.setProperty('--secondary', colorScheme.secondary);
+                document.documentElement.style.setProperty('--secondary-dark', colorScheme.secondaryDark);
+                document.documentElement.style.setProperty('--accent', colorScheme.accent);
+                document.documentElement.style.setProperty('--accent-dark', colorScheme.accentDark);
+                
+                // Save to localStorage
+                localStorage.setItem('nerdiesColorScheme', option.dataset.color);
+            });
+        });
+        
+        // Font selection
+        fontOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                fontOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                
+                const fontFamily = fontFamilies[option.dataset.font];
+                document.documentElement.style.setProperty('--font-family', fontFamily);
+                
+                // Save to localStorage
+                localStorage.setItem('nerdiesFontFamily', option.dataset.font);
+            });
+        });
+        
+        // Layout selection
+        layoutOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                layoutOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                
+                applyLayout(option.dataset.layout);
+                
+                // Save to localStorage
+                localStorage.setItem('nerdiesLayout', option.dataset.layout);
+            });
+        });
+        
+        // Apply layout template
+        function applyLayout(layout) {
+            const template = layoutTemplates[layout];
+            const cards = document.querySelectorAll('.tool-card');
+            
+            cards.forEach(card => {
+                const tool = card.dataset.tool;
+                if (template[tool]) {
+                    card.style.gridColumn = template[tool].split(' / ')[0];
+                    card.style.gridRow = template[tool].split(' / ')[1];
+                }
+            });
+        }
+        
+        // Theme toggle
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('nerdiesTheme', newTheme);
+            
+            // Update toggle text
+            const toggleText = themeToggle.querySelector('span');
+            toggleText.textContent = newTheme === 'dark' ? 'Modo Claro' : 'Modo Noturno';
+        });
+        
+        // Reset layout
+        resetLayoutBtn.addEventListener('click', () => {
+            applyLayout('grid');
+            layoutOptions.forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.layout === 'grid');
+            });
+            
+            // Reset all cards to default state
+            document.querySelectorAll('.tool-card').forEach(card => {
+                card.classList.remove('minimized', 'maximized');
+                card.style.width = '';
+                card.style.height = '';
+                card.style.position = '';
+                card.style.top = '';
+                card.style.left = '';
+                card.style.right = '';
+                card.style.bottom = '';
+                card.style.zIndex = '';
+            });
+        });
+        
+        // Save layout
+        saveLayoutBtn.addEventListener('click', () => {
+            const layout = {};
+            const cards = document.querySelectorAll('.tool-card');
+            
+            cards.forEach(card => {
+                const tool = card.dataset.tool;
+                layout[tool] = {
+                    grid: `${card.style.gridColumn} / ${card.style.gridRow}`,
+                    minimized: card.classList.contains('minimized'),
+                    maximized: card.classList.contains('maximized'),
+                    width: card.style.width,
+                    height: card.style.height
+                };
+            });
+            
+            localStorage.setItem('nerdiesCustomLayout', JSON.stringify(layout));
+            showNotification('Layout salvo com sucesso!');
+        });
+        
+        // Load saved preferences
+        function loadPreferences() {
+            const savedColorScheme = localStorage.getItem('nerdiesColorScheme') || 'pink';
+            const savedFontFamily = localStorage.getItem('nerdiesFontFamily') || 'Nunito';
+            const savedLayout = localStorage.getItem('nerdiesLayout') || 'grid';
+            const savedTheme = localStorage.getItem('nerdiesTheme') || 'light';
+            const savedCustomLayout = localStorage.getItem('nerdiesCustomLayout');
+            
+            // Apply color scheme
+            const colorScheme = colorSchemes[savedColorScheme];
+            document.documentElement.style.setProperty('--primary', colorScheme.primary);
+            document.documentElement.style.setProperty('--primary-dark', colorScheme.primaryDark);
+            document.documentElement.style.setProperty('--secondary', colorScheme.secondary);
+            document.documentElement.style.setProperty('--secondary-dark', colorScheme.secondaryDark);
+            document.documentElement.style.setProperty('--accent', colorScheme.accent);
+            document.documentElement.style.setProperty('--accent-dark', colorScheme.accentDark);
+            
+            // Apply font family
+            document.documentElement.style.setProperty('--font-family', fontFamilies[savedFontFamily]);
+            
+            // Apply layout
+            if (savedCustomLayout) {
+                const customLayout = JSON.parse(savedCustomLayout);
+                const cards = document.querySelectorAll('.tool-card');
+                
+                cards.forEach(card => {
+                    const tool = card.dataset.tool;
+                    if (customLayout[tool]) {
+                        card.style.gridColumn = customLayout[tool].grid.split(' / ')[0];
+                        card.style.gridRow = customLayout[tool].grid.split(' / ')[1];
+                        
+                        if (customLayout[tool].minimized) {
+                            card.classList.add('minimized');
+                        }
+                        
+                        if (customLayout[tool].maximized) {
+                            card.classList.add('maximized');
+                        }
+                        
+                        if (customLayout[tool].width) {
+                            card.style.width = customLayout[tool].width;
+                        }
+                        
+                        if (customLayout[tool].height) {
+                            card.style.height = customLayout[tool].height;
+                        }
+                    }
+                });
+            } else {
+                applyLayout(savedLayout);
+            }
+            
+            // Apply theme
+            body.setAttribute('data-theme', savedTheme);
+            
+            // Update toggle text
+            const toggleText = themeToggle.querySelector('span');
+            toggleText.textContent = savedTheme === 'dark' ? 'Modo Claro' : 'Modo Noturno';
+            
+            // Update active states
+            colorOptions.forEach(opt => {
+                if (opt.dataset.color === savedColorScheme) {
+                    opt.classList.add('active');
+                }
+            });
+            
+            fontOptions.forEach(opt => {
+                if (opt.dataset.font === savedFontFamily) {
+                    opt.classList.add('active');
+                }
+            });
+            
+            layoutOptions.forEach(opt => {
+                if (opt.dataset.layout === savedLayout) {
+                    opt.classList.add('active');
+                }
+            });
+        }
+        
+        // Initialize preferences
+        loadPreferences();
+
+        // Window Management System
+        let isResizing = false;
+        let currentCard = null;
+        let startX, startY, startWidth, startHeight;
+
+        // Card controls functionality
+        document.querySelectorAll('.card-controls button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = button.closest('.tool-card');
+                const action = button.dataset.action;
+                
+                if (action === 'close') {
+                    card.style.display = 'none';
+                } else if (action === 'minimize') {
+                    card.classList.toggle('minimized');
+                    button.innerHTML = card.classList.contains('minimized') ? 
+                        '<i class="fas fa-window-restore"></i>' : 
+                        '<i class="fas fa-window-minimize"></i>';
+                } else if (action === 'maximize') {
+                    card.classList.toggle('maximized');
+                    button.innerHTML = card.classList.contains('maximized') ? 
+                        '<i class="fas fa-compress"></i>' : 
+                        '<i class="fas fa-expand"></i>';
+                }
+            });
+        });
+
+        // Drag and drop functionality
+        let draggedElement = null;
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.setAttribute('draggable', 'true');
+            
+            card.addEventListener('dragstart', (e) => {
+                draggedElement = card;
+                setTimeout(() => {
+                    card.classList.add('dragging');
+                }, 0);
+            });
+            
+            card.addEventListener('dragend', () => {
+                card.classList.remove('dragging');
+                draggedElement = null;
+            });
+        });
+
+        dashboard.addEventListener('dragover', (e) => {
+            e.preventDefault();
+        });
+
+        dashboard.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (!draggedElement) return;
+            
+            // Simple grid placement
+            const rect = dashboard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Calculate approximate grid position
+            const colWidth = rect.width / 12;
+            const rowHeight = 100; // Approximate row height
+            
+            const col = Math.floor(x / colWidth) + 1;
+            const row = Math.floor(y / rowHeight) + 1;
+            
+            // Ensure the card fits within the grid
+            const currentColSpan = parseInt(draggedElement.style.gridColumn || 'span 3');
+            const currentRowSpan = parseInt(draggedElement.style.gridRow || 'span 1');
+            
+            const endCol = Math.min(col + currentColSpan - 1, 12);
+            const adjustedCol = Math.max(1, endCol - currentColSpan + 1);
+            
+            draggedElement.style.gridColumn = `span ${currentColSpan} / ${adjustedCol}`;
+            draggedElement.style.gridRow = `span ${currentRowSpan} / ${row}`;
+        });
+
+        // Resize functionality
+        document.querySelectorAll('.resize-handle').forEach(handle => {
+            handle.addEventListener('mousedown', initResize);
+        });
+
+        function initResize(e) {
+            currentCard = this.parentElement;
+            isResizing = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            startWidth = parseInt(document.defaultView.getComputedStyle(currentCard).width, 10);
+            startHeight = parseInt(document.defaultView.getComputedStyle(currentCard).height, 10);
+            
+            document.addEventListener('mousemove', resize);
+            document.addEventListener('mouseup', stopResize);
+        }
+
+        function resize(e) {
+            if (!isResizing) return;
+            
+            const width = startWidth + (e.clientX - startX);
+            const height = startHeight + (e.clientY - startY);
+            
+            if (width > 300) {
+                currentCard.style.width = width + 'px';
+            }
+            
+            if (height > 200) {
+                currentCard.style.height = height + 'px';
+            }
+        }
+
+        function stopResize() {
+            isResizing = false;
+            document.removeEventListener('mousemove', resize);
+            document.removeEventListener('mouseup', stopResize);
+        }
+
+        // White noise functionality
+        const noiseOptions = document.querySelectorAll('.noise-option');
+        let currentAudio = null;
+        
+        noiseOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                noiseOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                
+                // In a real implementation, you would play actual audio files
+                // This is a simulation
+                if (currentAudio) {
+                    currentAudio.pause();
+                }
+                
+                // Simulate playing sound
+                console.log(`Playing ${option.dataset.sound} sound`);
+                
+                // Update volume if slider exists
+                const volumeSlider = document.querySelector('.volume-slider');
+                if (volumeSlider) {
+                    console.log(`Volume set to ${volumeSlider.value}%`);
+                }
+            });
+        });
+
+        // Task manager functionality
+        const taskInput = document.getElementById('newTask');
+        const addTaskBtn = document.getElementById('addTask');
+        const taskList = document.getElementById('taskList');
+        
+        addTaskBtn.addEventListener('click', () => {
+            const taskText = taskInput.value.trim();
+            if (taskText) {
+                const taskItem = document.createElement('div');
+                taskItem.className = 'task-item';
+                taskItem.innerHTML = `
+                    <input type="checkbox" class="task-checkbox">
+                    <span class="task-text">${taskText}</span>
+                    <button class="task-delete"><i class="fas fa-trash"></i></button>
+                `;
+                
+                taskList.appendChild(taskItem);
+                taskInput.value = '';
+                
+                // Add event listeners to new task
+                const checkbox = taskItem.querySelector('.task-checkbox');
+                const deleteBtn = taskItem.querySelector('.task-delete');
+                
+                checkbox.addEventListener('change', () => {
+                    taskItem.classList.toggle('completed', checkbox.checked);
+                    updateProgress();
+                });
+                
+                deleteBtn.addEventListener('click', () => {
+                    taskItem.remove();
+                    updateProgress();
+                });
+            }
+        });
+        
+        // Initialize existing tasks
+        document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                const taskItem = checkbox.closest('.task-item');
+                taskItem.classList.toggle('completed', checkbox.checked);
+                updateProgress();
+            });
+        });
+        
+        document.querySelectorAll('.task-delete').forEach(button => {
+            button.addEventListener('click', () => {
+                const taskItem = button.closest('.task-item');
+                taskItem.remove();
+                updateProgress();
+            });
+        });
+        
+        // Update progress bar
+        function updateProgress() {
+            const totalTasks = document.querySelectorAll('.task-item').length;
+            const completedTasks = document.querySelectorAll('.task-item.completed').length;
+            const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+            
+            document.querySelector('.progress-fill').style.width = `${progress}%`;
+            document.querySelector('.progress-stats').innerHTML = `
+                <span>${Math.round(progress)}% concluído</span>
+                <span>${completedTasks}/${totalTasks} tarefas</span>
+            `;
+        }
+        
+        // YouTube functionality
+        const youtubeUrl = document.getElementById('youtubeUrl');
+        const loadVideo = document.getElementById('loadVideo');
+        const youtubePlayer = document.getElementById('youtubePlayer');
+        
+        loadVideo.addEventListener('click', () => {
+            let url = youtubeUrl.value.trim();
+            if (url) {
+                // Extract video ID from various YouTube URL formats
+                let videoId = '';
+                if (url.includes('youtu.be/')) {
+                    videoId = url.split('youtu.be/')[1];
+                } else if (url.includes('v=')) {
+                    videoId = url.split('v=')[1];
+                    const ampersandPosition = videoId.indexOf('&');
+                    if (ampersandPosition !== -1) {
+                        videoId = videoId.substring(0, ampersandPosition);
+                    }
+                } else if (url.includes('/embed/')) {
+                    videoId = url.split('/embed/')[1];
+                }
+                
+                if (videoId) {
+                    youtubePlayer.innerHTML = `
+                        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videoId}" 
+                                title="YouTube Video" frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    `;
+                } else {
+                    alert('URL do YouTube inválida!');
+                }
+            }
+        });
+        
+        // Timer functionality - FIXED
+        const timerDisplay = document.querySelector('.timer-display');
+        const startBtn = document.querySelector('.start-btn');
+        const pauseBtn = document.querySelector('.pause-btn');
+        const workTimeInput = document.getElementById('work-time');
+        const breakTimeInput = document.getElementById('break-time');
+        
+        let timer;
+        let isRunning = false;
+        let isWorkTime = true;
+        let timeLeft = 25 * 60;
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        function startTimer() {
+            if (!isRunning) {
+                isRunning = true;
+                timer = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        isRunning = false;
+                        
+                        // Play notification
+                        if ('Notification' in window && Notification.permission === 'granted') {
+                            new Notification('Nerdies', {
+                                body: isWorkTime ? 'Tempo de foco acabou! Hora de uma pausa.' : 'Pausa acabou! Hora de voltar ao trabalho.'
+                            });
+                        }
+                        
+                        // Switch between work and break
+                        if (isWorkTime) {
+                            isWorkTime = false;
+                            timeLeft = parseInt(breakTimeInput.value) * 60;
+                        } else {
+                            isWorkTime = true;
+                            timeLeft = parseInt(workTimeInput.value) * 60;
+                        }
+                        
+                        updateTimerDisplay();
+                    }
+                }, 1000);
+            }
+        }
+        
+        function pauseTimer() {
+            clearInterval(timer);
+            isRunning = false;
+        }
+        
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        
+        workTimeInput.addEventListener('change', () => {
+            if (!isRunning && isWorkTime) {
+                timeLeft = parseInt(workTimeInput.value) * 60;
+                updateTimerDisplay();
+            }
+        });
+        
+        breakTimeInput.addEventListener('change', () => {
+            if (!isRunning && !isWorkTime) {
+                timeLeft = parseInt(breakTimeInput.value) * 60;
+                updateTimerDisplay();
+            }
+        });
+        
+        // Flashcards functionality
+        const flashcard = document.getElementById('flashcard');
+        const prevCardBtn = document.getElementById('prev-card');
+        const nextCardBtn = document.getElementById('next-card');
+        const flashcardCounter = document.getElementById('flashcard-counter');
+        const createFlashcardBtn = document.getElementById('create-flashcard');
+        const addFlashcardBtn = document.getElementById('add-flashcard');
+        const flashcardFrontInput = document.getElementById('flashcard-front');
+        const flashcardBackInput = document.getElementById('flashcard-back');
+        
+        let flashcards = [
+            { front: 'O que é fotossíntese?', back: 'Processo pelo qual plantas convertem luz solar em energia química' },
+            { front: 'Qual é a capital do Brasil?', back: 'Brasília' },
+            { front: 'Quanto é 2 + 2?', back: '4' }
+        ];
+        
+        let currentCardIndex = 0;
+        
+        function updateFlashcard() {
+            if (flashcards.length > 0) {
+                document.querySelector('.flashcard-front p').textContent = flashcards[currentCardIndex].front;
+                document.querySelector('.flashcard-back p').textContent = flashcards[currentCardIndex].back;
+                flashcardCounter.textContent = `Cartão ${currentCardIndex + 1} de ${flashcards.length}`;
+            } else {
+                document.querySelector('.flashcard-front p').textContent = 'Nenhum cartão disponível';
+                document.querySelector('.flashcard-back p').textContent = 'Adicione alguns cartões para começar';
+                flashcardCounter.textContent = 'Nenhum cartão';
+            }
+            flashcard.classList.remove('flipped');
+        }
+        
+        flashcard.addEventListener('click', () => {
+            flashcard.classList.toggle('flipped');
+        });
+        
+        prevCardBtn.addEventListener('click', () => {
+            if (flashcards.length > 0) {
+                currentCardIndex = (currentCardIndex - 1 + flashcards.length) % flashcards.length;
+                updateFlashcard();
+            }
+        });
+        
+        nextCardBtn.addEventListener('click', () => {
+            if (flashcards.length > 0) {
+                currentCardIndex = (currentCardIndex + 1) % flashcards.length;
+                updateFlashcard();
+            }
+        });
+        
+        createFlashcardBtn.addEventListener('click', () => {
+            flashcardFrontInput.value = '';
+            flashcardBackInput.value = '';
+            flashcardFrontInput.focus();
+        });
+        
+        addFlashcardBtn.addEventListener('click', () => {
+            const front = flashcardFrontInput.value.trim();
+            const back = flashcardBackInput.value.trim();
+            
+            if (front && back) {
+                flashcards.push({ front, back });
+                currentCardIndex = flashcards.length - 1;
+                updateFlashcard();
+                flashcardFrontInput.value = '';
+                flashcardBackInput.value = '';
+                showNotification('Flashcard adicionado com sucesso!');
+            } else {
+                alert('Por favor, preencha ambos os campos do flashcard.');
+            }
+        });
+        
+        // PDF Reader functionality
+        const pdfFile = document.getElementById('pdfFile');
+        const pdfCanvas = document.getElementById('pdfCanvas');
+        const pdfViewer = document.getElementById('pdfViewer');
+        const prevPageBtn = document.getElementById('prevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const pageInfo = document.getElementById('pageInfo');
+        const highlightModeBtn = document.getElementById('highlightMode');
+        const pdfChatMessages = document.getElementById('pdfChatMessages');
+        const pdfChatInput = document.getElementById('pdfChatInput');
+        const sendPdfMessageBtn = document.getElementById('sendPdfMessage');
+        
+        let pdfDoc = null;
+        let currentPage = 1;
+        let isHighlightMode = false;
+        let selectedText = '';
+        
+        // Configure PDF.js worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+        
+        // Load PDF file
+        pdfFile.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type === 'application/pdf') {
+                const fileReader = new FileReader();
+                
+                fileReader.onload = function() {
+                    const typedArray = new Uint8Array(this.result);
+                    
+                    pdfjsLib.getDocument(typedArray).promise.then((pdf) => {
+                        pdfDoc = pdf;
+                        currentPage = 1;
+                        renderPage(currentPage);
+                        
+                        // Add message to PDF chat
+                        addPdfChatMessage('Assistente', `PDF carregado com ${pdf.numPages} páginas. Agora você pode destacar texto e fazer perguntas.`);
+                    }).catch(error => {
+                        console.error('Error loading PDF:', error);
+                        alert('Erro ao carregar o PDF. Verifique se o arquivo é válido.');
+                    });
+                };
+                
+                fileReader.readAsArrayBuffer(file);
+            } else {
+                alert('Por favor, selecione um arquivo PDF válido.');
+            }
+        });
+        
+        // Render PDF page
+        function renderPage(pageNum) {
+            if (!pdfDoc) return;
+            
+            pdfDoc.getPage(pageNum).then((page) => {
+                const viewport = page.getViewport({ scale: 1.5 });
+                const context = pdfCanvas.getContext('2d');
+                
+                pdfCanvas.height = viewport.height;
+                pdfCanvas.width = viewport.width;
+                
+                pageInfo.textContent = `Página: ${pageNum} / ${pdfDoc.numPages}`;
+                
+                const renderContext = {
+                    canvasContext: context,
+                    viewport: viewport
+                };
+                
+                page.render(renderContext);
+            });
+        }
+        
+        // Navigate PDF pages
+        prevPageBtn.addEventListener('click', () => {
+            if (pdfDoc && currentPage > 1) {
+                currentPage--;
+                renderPage(currentPage);
+            }
+        });
+        
+        nextPageBtn.addEventListener('click', () => {
+            if (pdfDoc && currentPage < pdfDoc.numPages) {
+                currentPage++;
+                renderPage(currentPage);
+            }
+        });
+        
+        // Toggle highlight mode
+        highlightModeBtn.addEventListener('click', () => {
+            isHighlightMode = !isHighlightMode;
+            highlightModeBtn.classList.toggle('active', isHighlightMode);
+            highlightModeBtn.innerHTML = isHighlightMode ? 
+                '<i class="fas fa-highlighter"></i> Destacando...' : 
+                '<i class="fas fa-highlighter"></i> Destacar';
+            
+            if (isHighlightMode) {
+                addPdfChatMessage('Assistente', 'Modo de destaque ativado. Selecione o texto no PDF para destacá-lo.');
+            } else {
+                addPdfChatMessage('Assistente', 'Modo de destaque desativado.');
+            }
+        });
+        
+        // Text selection for highlighting
+        pdfCanvas.addEventListener('mouseup', () => {
+            if (!isHighlightMode) return;
+            
+            const selection = window.getSelection();
+            if (selection.toString().trim()) {
+                selectedText = selection.toString();
+                
+                // Create highlight
+                const range = selection.getRangeAt(0);
+                const rect = range.getBoundingClientRect();
+                const canvasRect = pdfCanvas.getBoundingClientRect();
+                
+                // Calculate position relative to canvas
+                const x = rect.left - canvasRect.left;
+                const y = rect.top - canvasRect.top;
+                const width = rect.width;
+                const height = rect.height;
+                
+                // Create highlight element
+                const highlight = document.createElement('div');
+                highlight.className = 'highlighted-text';
+                highlight.style.cssText = `
+                    position: absolute;
+                    left: ${x}px;
+                    top: ${y}px;
+                    width: ${width}px;
+                    height: ${height}px;
+                    background-color: rgba(255, 255, 0, 0.4);
+                    pointer-events: none;
+                    z-index: 10;
+                `;
+                
+                pdfViewer.appendChild(highlight);
+                
+                // Add message to PDF chat
+                addPdfChatMessage('Você', `Destacou: "${selectedText}"`);
+                addPdfChatMessage('Assistente', 'Texto destacado. O que você gostaria de saber sobre este trecho?');
+                
+                // Clear selection
+                selection.removeAllRanges();
+                
+                // Exit highlight mode after selection
+                isHighlightMode = false;
+                highlightModeBtn.classList.remove('active');
+                highlightModeBtn.innerHTML = '<i class="fas fa-highlighter"></i> Destacar';
+            }
+        });
+        
+        // PDF Chat functionality
+        sendPdfMessageBtn.addEventListener('click', sendPdfMessage);
+        pdfChatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendPdfMessage();
+            }
+        });
+        
+        function sendPdfMessage() {
+            const message = pdfChatInput.value.trim();
+            if (message) {
+                addPdfChatMessage('Você', message);
+                pdfChatInput.value = '';
+                
+                // Simulate AI response (in a real implementation, this would call an API)
+                setTimeout(() => {
+                    let response = 'Desculpe, não consigo processar sua pergunta no momento. Em uma implementação real, esta funcionalidade se conectaria à API do ChatGPT para analisar o texto destacado e responder suas perguntas.';
+                    
+                    if (selectedText && message.toLowerCase().includes('resumo')) {
+                        response = `Com base no texto destacado "${selectedText}", posso criar um resumo: [Resumo gerado pela IA sobre o texto destacado].`;
+                    } else if (selectedText && message.toLowerCase().includes('explic')) {
+                        response = `Vou explicar o conceito presente no texto destacado "${selectedText}": [Explicação detalhada gerada pela IA].`;
+                    } else if (selectedText) {
+                        response = `Em relação ao texto destacado "${selectedText}", posso afirmar que: [Resposta contextual gerada pela IA].`;
+                    }
+                    
+                    addPdfChatMessage('Assistente', response);
+                }, 1000);
+            }
+        }
+        
+        function addPdfChatMessage(sender, text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender === 'Você' ? 'user-message' : 'ai-message'}`;
+            messageDiv.innerHTML = `<strong>${sender}:</strong> ${text}`;
+            
+            pdfChatMessages.appendChild(messageDiv);
+            pdfChatMessages.scrollTop = pdfChatMessages.scrollHeight;
+        }
+        
+        // Quiz Generator functionality
+        const quizTopic = document.getElementById('quizTopic');
+        const quizDifficulty = document.getElementById('quizDifficulty');
+        const quizType = document.getElementById('quizType');
+        const quizQuestions = document.getElementById('quizQuestions');
+        const generateQuizBtn = document.getElementById('generateQuiz');
+        const quizQuestionsContainer = document.getElementById('quizQuestionsContainer');
+        const saveQuizBtn = document.getElementById('saveQuiz');
+        const startQuizBtn = document.getElementById('startQuiz');
+        
+        generateQuizBtn.addEventListener('click', generateQuiz);
+        
+        function generateQuiz() {
+            const topic = quizTopic.value.trim();
+            const difficulty = quizDifficulty.value;
+            const type = quizType.value;
+            const numQuestions = parseInt(quizQuestions.value);
+            
+            if (!topic) {
+                alert('Por favor, insira um tópico para o questionário.');
+                return;
+            }
+            
+            // Clear previous questions
+            quizQuestionsContainer.innerHTML = '';
+            
+            // Simulate quiz generation (in a real implementation, this would call an API)
+            // For demonstration, we'll create sample questions
+            for (let i = 1; i <= numQuestions; i++) {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-item';
+                
+                let questionHTML = '';
+                
+                if (type === 'multiple') {
+                    questionHTML = `
+                        <div class="question-text">${i}. Qual é a resposta correta sobre ${topic}?</div>
+                        <ul class="question-options">
+                            <li class="question-option">A) Opção A</li>
+                            <li class="question-option correct">B) Opção B (Correta)</li>
+                            <li class="question-option">C) Opção C</li>
+                            <li class="question-option">D) Opção D</li>
+                        </ul>
+                    `;
+                } else if (type === 'truefalse') {
+                    questionHTML = `
+                        <div class="question-text">${i}. Afirmação sobre ${topic}: Esta afirmação é verdadeira?</div>
+                        <ul class="question-options">
+                            <li class="question-option correct">A) Verdadeiro</li>
+                            <li class="question-option">B) Falso</li>
+                        </ul>
+                    `;
+                } else if (type === 'short') {
+                    questionHTML = `
+                        <div class="question-text">${i}. Explique brevemente sobre ${topic}.</div>
+                        <div class="question-answer">Resposta modelo: [Resposta gerada pela IA]</div>
+                    `;
+                }
+                
+                questionDiv.innerHTML = questionHTML;
+                quizQuestionsContainer.appendChild(questionDiv);
+            }
+            
+            // Add message about AI integration
+            const aiMessage = document.createElement('div');
+            aiMessage.className = 'message ai-message';
+            aiMessage.innerHTML = `
+                <strong>Assistente:</strong> Em uma implementação real, este questionário seria gerado 
+                automaticamente pela IA com base no tópico, dificuldade e tipo selecionados. 
+                As questões seriam contextualizadas e relevantes para seu material de estudo.
+            `;
+            quizQuestionsContainer.appendChild(aiMessage);
+            
+            showNotification('Questionário gerado com sucesso!');
+        }
+        
+        saveQuizBtn.addEventListener('click', () => {
+            // In a real implementation, this would save the quiz to local storage or a database
+            showNotification('Questionário salvo com sucesso!');
+        });
+        
+        startQuizBtn.addEventListener('click', () => {
+            // In a real implementation, this would start the quiz in test mode
+            showNotification('Iniciando questionário...');
+        });
+        
+        // Notification function - FIXED
+        function showNotification(message) {
+            // Create a notification
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('fade-out');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Initialize components
+        updateTimerDisplay();
+        updateProgress();
+        updateFlashcard();
+        
+        // Request notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>
